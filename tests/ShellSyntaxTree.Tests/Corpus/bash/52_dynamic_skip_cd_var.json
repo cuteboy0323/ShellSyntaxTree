@@ -1,0 +1,30 @@
+{
+  "name": "DynamicSkip: cd $REPO && cmd",
+  "input": "cd $REPO && cmd",
+  "expected": {
+    "isUnparseable": false,
+    "clauses": [
+      {
+        "operator": "None",
+        "verb": ["cd"],
+        "args": [
+          { "raw": "$REPO", "kind": "DynamicSkip", "isPath": false }
+        ],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      },
+      {
+        "operator": "AndIf",
+        "verb": ["cmd"],
+        "args": [
+          { "raw": "<dynamic-cwd>", "kind": "DynamicSkip", "isPath": false, "isCwdAttribution": true }
+        ],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      }
+    ]
+  },
+  "notes": "Locked interpretation #6: cd target is an unresolved env var, so subsequent clauses get a synthetic DynamicSkip attribution arg (cwd statically unknown)."
+}

@@ -1,0 +1,44 @@
+<Project>
+  <PropertyGroup>
+    <Copyright>Copyright © 2026-$([System.DateTime]::Now.Year) Aaron Stannard</Copyright>
+    <Authors>Aaron Stannard</Authors>
+    <Company>Aaron Stannard</Company>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <VersionPrefix>0.2.0</VersionPrefix>
+    <VersionSuffix>alpha</VersionSuffix>
+  </PropertyGroup>
+  <PropertyGroup>
+    <!-- Target framework matrix -->
+    <NetStandardLibVersion>netstandard2.0</NetStandardLibVersion>
+    <NetLibVersion>net8.0</NetLibVersion>
+    <NetCoreTestVersion>net10.0</NetCoreTestVersion>
+  </PropertyGroup>
+  <!-- GitHub SourceLink -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
+  </ItemGroup>
+  <!-- NuGet package files (icon + readme packed when present) -->
+  <ItemGroup Condition="Exists('$(MSBuildThisFileDirectory)README.md')">
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <ItemGroup Condition="Exists('$(MSBuildThisFileDirectory)assets\icon.png')">
+    <None Include="$(MSBuildThisFileDirectory)assets\icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <!-- NuGet package metadata -->
+  <PropertyGroup>
+    <PackageTags>bash;powershell;pwsh;shell;parser;ast;security;agent;syntax-tree</PackageTags>
+    <PackageProjectUrl>https://github.com/Aaronontheweb/ShellSyntaxTree</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Aaronontheweb/ShellSyntaxTree</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+</Project>

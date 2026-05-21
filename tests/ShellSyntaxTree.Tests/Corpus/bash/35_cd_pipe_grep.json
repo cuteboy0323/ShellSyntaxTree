@@ -1,0 +1,41 @@
+{
+  "name": "Compound + pipe: cd /repo && cmd | grep foo",
+  "input": "cd /repo && cmd | grep foo",
+  "expected": {
+    "isUnparseable": false,
+    "clauses": [
+      {
+        "operator": "None",
+        "verb": ["cd"],
+        "args": [
+          { "raw": "/repo", "kind": "Literal", "isPath": true, "resolved": "/repo" }
+        ],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      },
+      {
+        "operator": "AndIf",
+        "verb": ["cmd"],
+        "args": [
+          { "raw": "/repo", "kind": "Literal", "isPath": true, "resolved": "/repo", "isCwdAttribution": true }
+        ],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      },
+      {
+        "operator": "Pipe",
+        "verb": ["grep"],
+        "args": [
+          { "raw": "foo", "kind": "Literal", "isPath": false },
+          { "raw": "/repo", "kind": "Literal", "isPath": true, "resolved": "/repo", "isCwdAttribution": true }
+        ],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      }
+    ]
+  },
+  "notes": "PR 5: every clause after `cd /repo` (across both && and |) inherits the /repo attribution."
+}

@@ -1,0 +1,21 @@
+{
+  "name": "In + Out redirects: cat < input.txt > output.txt",
+  "input": "cat < input.txt > output.txt",
+  "expected": {
+    "isUnparseable": false,
+    "clauses": [
+      {
+        "operator": "None",
+        "verb": ["cat"],
+        "args": [],
+        "redirects": [
+          { "direction": "In", "target": "/work/input.txt" },
+          { "direction": "Out", "target": "/work/output.txt" }
+        ],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      }
+    ]
+  },
+  "notes": "PR 4: redirect targets resolve against WorkingDirectory (/work in tests)."
+}

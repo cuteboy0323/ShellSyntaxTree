@@ -1,0 +1,26 @@
+{
+  "name": "Trailing comment then newline separates clauses",
+  "input": "git pull # done\ndotnet build",
+  "expected": {
+    "isUnparseable": false,
+    "clauses": [
+      {
+        "operator": "None",
+        "verb": ["git", "pull"],
+        "args": [],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      },
+      {
+        "operator": "Sequence",
+        "verb": ["dotnet", "build"],
+        "args": [],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      }
+    ]
+  },
+  "notes": "SPEC §4/§5: a trailing comment ends at the newline; the newline still separates the two statements. Bare-newline form of the explicit-';' workaround in corpus entry 126."
+}

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>$(NetStandardLibVersion);$(NetLibVersion)</TargetFrameworks>
+    <RootNamespace>ShellSyntaxTree</RootNamespace>
+    <Description>Bash and PowerShell command parser that emits a structured AST for security gate evaluators.</Description>
+    <PackageDescription>Bash and PowerShell command parser that emits a structured AST for security gate evaluators.</PackageDescription>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == '$(NetLibVersion)'">
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <!-- The test project exercises internal lexer / scanner types. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="ShellSyntaxTree.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,31 @@
+{
+  "name": "Compound: cd /tmp && rm temp.log",
+  "input": "cd /tmp && rm temp.log",
+  "expected": {
+    "isUnparseable": false,
+    "clauses": [
+      {
+        "operator": "None",
+        "verb": ["cd"],
+        "args": [
+          { "raw": "/tmp", "kind": "Literal", "isPath": true, "resolved": "/tmp" }
+        ],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      },
+      {
+        "operator": "AndIf",
+        "verb": ["rm"],
+        "args": [
+          { "raw": "temp.log", "kind": "Literal", "isPath": true, "resolved": "/tmp/temp.log" },
+          { "raw": "/tmp", "kind": "Literal", "isPath": true, "resolved": "/tmp", "isCwdAttribution": true }
+        ],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      }
+    ]
+  },
+  "notes": "PR 5: temp.log resolves against the attributed cwd /tmp (not the test cwd /work). Synthetic attribution arg follows in source-order at end."
+}

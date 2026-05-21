@@ -1,0 +1,28 @@
+{
+  "name": "Subshell isolation: (cd /tmp) && cmd (subshell cd doesn't leak)",
+  "input": "(cd /tmp) && cmd",
+  "expected": {
+    "isUnparseable": false,
+    "clauses": [
+      {
+        "operator": "None",
+        "verb": ["cd"],
+        "args": [
+          { "raw": "/tmp", "kind": "Literal", "isPath": true, "resolved": "/tmp" }
+        ],
+        "redirects": [],
+        "isSubshell": true,
+        "isCommandStringWrapped": false
+      },
+      {
+        "operator": "AndIf",
+        "verb": ["cmd"],
+        "args": [],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      }
+    ]
+  },
+  "notes": "Subshell-local cd; on exit the outer compound has no attribution to apply."
+}

@@ -1,0 +1,31 @@
+{
+  "name": "cd-attribution: cd /tmp && mkdir foo (mkdir resolves against /tmp)",
+  "input": "cd /tmp && mkdir foo",
+  "expected": {
+    "isUnparseable": false,
+    "clauses": [
+      {
+        "operator": "None",
+        "verb": ["cd"],
+        "args": [
+          { "raw": "/tmp", "kind": "Literal", "isPath": true, "resolved": "/tmp" }
+        ],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      },
+      {
+        "operator": "AndIf",
+        "verb": ["mkdir"],
+        "args": [
+          { "raw": "foo", "kind": "Literal", "isPath": true, "resolved": "/tmp/foo" },
+          { "raw": "/tmp", "kind": "Literal", "isPath": true, "resolved": "/tmp", "isCwdAttribution": true }
+        ],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      }
+    ]
+  },
+  "notes": "mkdir's relative `foo` resolves to /tmp/foo via the attributed cwd."
+}

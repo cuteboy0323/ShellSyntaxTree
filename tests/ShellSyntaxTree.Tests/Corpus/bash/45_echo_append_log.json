@@ -1,0 +1,20 @@
+{
+  "name": "Append redirect with greedy verb chain: echo hi >> log.txt",
+  "input": "echo hi >> log.txt",
+  "expected": {
+    "isUnparseable": false,
+    "clauses": [
+      {
+        "operator": "None",
+        "verb": ["echo", "hi"],
+        "args": [],
+        "redirects": [
+          { "direction": "Append", "target": "/work/log.txt" }
+        ],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      }
+    ]
+  },
+  "notes": "Issue #27: `echo` is not a FILE verb so the greedy heuristic absorbs `hi` into the verb chain. Redirect operators (`>>`) stop the walk regardless of the absorbed-arg shape; the redirect target still resolves to /work/log.txt via the existing resolver path."
+}

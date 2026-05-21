@@ -1,0 +1,26 @@
+{
+  "name": "Compound with greedy verb chain: make && make install",
+  "input": "make && make install",
+  "expected": {
+    "isUnparseable": false,
+    "clauses": [
+      {
+        "operator": "None",
+        "verb": ["make"],
+        "args": [],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      },
+      {
+        "operator": "AndIf",
+        "verb": ["make", "install"],
+        "args": [],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      }
+    ]
+  },
+  "notes": "Issue #27: `install` is a verb-like lowercase identifier so the greedy heuristic absorbs it into the second clause's verb chain. `make` is not a FILE verb."
+}

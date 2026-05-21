@@ -1,0 +1,20 @@
+{
+  "name": "DynamicSkip: cat $LOG_FILE",
+  "input": "cat $LOG_FILE",
+  "expected": {
+    "isUnparseable": false,
+    "clauses": [
+      {
+        "operator": "None",
+        "verb": ["cat"],
+        "args": [
+          { "raw": "$LOG_FILE", "kind": "DynamicSkip", "isPath": false }
+        ],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      }
+    ]
+  },
+  "notes": "Bare env var in a path slot → DynamicSkip per locked interpretation #3."
+}

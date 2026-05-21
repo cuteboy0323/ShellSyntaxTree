@@ -1,0 +1,20 @@
+{
+  "name": "Simple verb: cat /etc/hostname",
+  "input": "cat /etc/hostname",
+  "expected": {
+    "isUnparseable": false,
+    "clauses": [
+      {
+        "operator": "None",
+        "verb": ["cat"],
+        "args": [
+          { "raw": "/etc/hostname", "kind": "Literal", "isPath": true, "resolved": "/etc/hostname" }
+        ],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      }
+    ]
+  },
+  "notes": "PR 4: /etc/hostname is an absolute path arg for `cat` (FileVerb)."
+}

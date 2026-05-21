@@ -1,0 +1,26 @@
+{
+  "name": "Comment between two ;-separated commands",
+  "input": "git pull ; # now build\ndotnet build",
+  "expected": {
+    "isUnparseable": false,
+    "clauses": [
+      {
+        "operator": "None",
+        "verb": ["git", "pull"],
+        "args": [],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      },
+      {
+        "operator": "Sequence",
+        "verb": ["dotnet", "build"],
+        "args": [],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": false
+      }
+    ]
+  },
+  "notes": "Issue #25: a comment between two clauses must not pollute either verb chain. The ';' and the trailing newline are both statement separators (SPEC §4); the newline after the comment lands on the segment the ';' already opened, so it collapses — still exactly two clauses."
+}

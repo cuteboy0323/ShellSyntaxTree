@@ -1,0 +1,18 @@
+{
+  "name": "bash -c simple with greedy verb chain: bash -c \"echo hi\"",
+  "input": "bash -c \"echo hi\"",
+  "expected": {
+    "isUnparseable": false,
+    "clauses": [
+      {
+        "operator": "None",
+        "verb": ["echo", "hi"],
+        "args": [],
+        "redirects": [],
+        "isSubshell": false,
+        "isCommandStringWrapped": true
+      }
+    ]
+  },
+  "notes": "bash -c wrapper consumed; inner echo surfaces with IsBashCWrapped=true. Issue #27: `hi` is verb-like and absorbed into the inner clause's verb chain."
+}
